@@ -1,0 +1,19 @@
+# 本地草稿 / 个人笔记，绝不同步
+inbox/
+
+# 构建产物 — 绝不提交
+*.exe
+*.o
+*.obj
+*.class
+*.out
+*.dat
+**/out/
+
+# IDE & OS junk
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
