@@ -1,61 +1,72 @@
+#include <algorithm>
+#include <memory>
+#include <optional>
+#include <stdexcept>
+
 class mystack
 {
-private:
-    int size = 0;
-    int *data;
-    int capacity = 10;
-
 public:
-    mystack(int capacity)
+    explicit mystack(int capacity)
+        : capacity_(capacity),
+          data_(capacity > 0 ? std::make_unique<int[]>(capacity) : nullptr)
     {
         if (capacity <= 0)
-            throw std::invalid_argument("capacity must >0");
-
-        this->capacity = capacity;
-        data = new int[capacity];
+        {
+            throw std::invalid_argument("capacity must be positive");
+        }
     }
-    mystack(const mystack &) = delete;
-    mystack &operator=(const mystack &) = delete;
 
-    bool pop()
+    mystack(const mystack&) = delete;
+    mystack& operator=(const mystack&) = delete;
+    mystack(mystack&&) noexcept = default;
+    mystack& operator=(mystack&&) noexcept = default;
+
+    bool pop() noexcept
     {
-        if (size == 0)
+        if (size_ == 0)
+        {
             return false;
-        else
-        {
-            size--;
-            return true;
         }
+
+        --size_;
+        return true;
     }
-    void push(int a)
+
+    void push(int value)
     {
-        if (size == capacity)
+        if (size_ == capacity_)
         {
-            capacity = capacity * 2;
-            int *new_ptr = new int[capacity];
-            for (int i = 0; i < size; i++)
-            {
-                new_ptr[i] = data[i];
-            }
-            delete[] data;
-            data = new_ptr;
+            grow();
         }
-        data[size] = a;
-        size++;
+
+        data_[size_++] = value;
     }
-    bool isempty()
+
+    [[nodiscard]] bool empty() const noexcept
     {
-        return size == 0;
+        return size_ == 0;
     }
-    int top()
+
+    [[nodiscard]] std::optional<int> top() const noexcept
     {
-        if (size == 0)
-            return -1;
-        else
-            return data[size - 1];
+        if (empty())
+        {
+            return std::nullopt;
+        }
+        return data_[size_ - 1];
     }
-    virtual ~mystack()
+
+private:
+    void grow()
     {
-        delete[] data;
+        const int newCapacity = capacity_ * 2;
+        auto newData = std::make_unique<int[]>(newCapacity);
+        std::copy_n(data_.get(), size_, newData.get());
+        data_ = std::move(newData);
+        capacity_ = newCapacity;
     }
+
+    int size_ = 0;
+    int capacity_;
+    std::unique_ptr<int[]> data_;
 };

@@ -1,8 +1,8 @@
-#include <bits/stdc++.h>
-using namespace std;
+#include <iostream>
 
 int main()
 {
-    cout << NULL << endl;
+    int* value = nullptr;
+    std::cout << std::boolalpha << (value == nullptr) << '\n';
     return 0;
 }

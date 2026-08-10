@@ -1,85 +1,27 @@
-# 04 — Bug vs Fix 对比
+# 04 — Bug vs Fix
 
-## 错误版本：朴素全量扫描
+## Bug：圈数 off-by-one
 
-```cpp
-// ❌ 坏：每 tick 遍历所有定时器
-struct NaiveScheduler {
-    vector<NaiveTimer> timers;
-    int64_t now = 0;
-
-    void tick() {
-        now++;
-        for (auto& t : timers) {       // O(n) 扫描，n = 定时器总数
-            if (t.deadline == now) {
-                cout << "触发 " << t.name << endl;
-            }
-        }
-    }
-};
-```
-
-**运行结果**（10000 定时器 × 120 tick）：
-
-```
-朴素版: 扫描 1,200,000 次, 耗时 ~1500 μs
-```
-
-**为什么错**：99.99% 的扫描都是无用功——没到期的定时器根本不需要被访问。
-
-## 正确版本：时间轮
+如果实现先移动指针再处理槽，却写：
 
 ```cpp
-// ✅ 好：每 tick 只处理当前槽位的定时器
-class TimingWheel {
-    int  numSlots;
-    int  currentSlot = 0;
-    vector<list<WheelTimer>> slots;
-
-    void tick() {
-        auto& slot = slots[currentSlot];    // O(1) 定位到槽
-        for (auto it = slot.begin(); it != slot.end(); ) {
-            if (it->roundsLeft <= 0) {
-                cout << "触发 " << it->name << endl;
-                it = slot.erase(it);
-            } else {
-                it->roundsLeft--;
-                ++it;
-            }
-        }
-        currentSlot = (currentSlot + 1) % numSlots;
-    }
-};
+rounds = delay / slotCount;
 ```
 
-**运行结果**（10000 定时器 × 120 tick）：
+当 `delay == slotCount` 时，第一次回到目标槽只会把 rounds 从 1 减到 0，任务会晚一整圈触发。
 
-```
-时间轮版: 处理 ~10000 次, 耗时 ~300 μs
-```
+## Fix
 
-## 最小 diff
-
-```diff
-- for (auto& t : timers) {          // 扫全部
--     if (t.deadline == now) {
--         fire(t);
--     }
-- }
-
-+ auto& slot = slots[currentSlot];  // 只取当前槽
-+ for (auto it = slot.begin(); it != slot.end(); ) {
-+     if (it->roundsLeft <= 0) {
-+         fire(*it);
-+         it = slot.erase(it);
-+     } else {
-+         it->roundsLeft--;
-+         ++it;
-+     }
-+ }
-+ currentSlot = (currentSlot + 1) % numSlots;
+```cpp
+rounds = (delay - 1) / slotCount;
 ```
 
-## 一句话总结
+并用 `delay == slotCount` 与 `slotCount + 1` 做回归测试。
 
-> **从"扫全表找谁到期"变成"去对应格子取谁到期"——本质是把遍历换成了哈希寻址。**
+## Bug：声称 tick 恒定 O(1)
+
+定位槽位是 O(1)，处理槽中 k 个定时器是 O(k)。热点槽、批量到期和级联都可能造成长尾。
+
+## Bug：用玩具 benchmark 推导生产收益
+
+扫描次数减少不等于延迟一定下降。链表分配、缓存局部性、取消操作和并发同步都要进入基准。

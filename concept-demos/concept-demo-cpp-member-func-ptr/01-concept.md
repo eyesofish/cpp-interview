@@ -1,56 +1,50 @@
-# 概念解释
+# 01 — 概念
 
-## 一句话理解
-成员函数指针 = 遥控器没电池（知道要调哪个台，但按不动），`std::function` = 遥控器装了电池（按就完事了）。
+## 成员函数指针
 
-## 脑内模型
-
-**成员函数指针 `void (RaftNode::*)()`：**
-
-想象你去餐厅，服务员给了你一个"点餐按钮"的编号，但没给你餐桌号。你知道按了会触发"点餐"这个动作，但你不知道在哪个餐桌按——没餐桌，按不了。
-
-```
-void (RaftNode::*ptr)();   // 只存了"RunElectionLoop 代码在哪"的偏移量
-                            // 相当于：只存了 0x12A4 这个地址
-                            // 没存 this → 不能调
-```
-
-**`std::function<void()>`：**
-
-同一个餐厅，服务员直接给了你一个已经绑定餐桌的呼叫器，你按下去，厨房就知道是 3 号桌要点餐。
-
-```
-std::function<void()> f = [this]() { RunElectionLoop(); };
-// 存了：this 指针 + RunElectionLoop 的地址
-// 相当于：存了 (0x3号桌, 0x12A4) → 随时能调
-```
-
-**`std::thread` 的 INVOKE 协议：**
-
-`std::thread` 像一个聪明的服务员——你给它方法编号和餐桌号，它自己会组合：
 ```cpp
-std::thread t(&RaftNode::RunElectionLoop, this);
-//             ^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^
-//             方法编号                    餐桌号
-// thread 内部自动做：(餐桌号->*方法编号)()
+void (RaftNode::*member)() = &RaftNode::run;
 ```
 
-**`std::function` 不走这个协议：**
+它不是普通函数指针。调用时必须提供兼容对象：
 
-`std::function` 就像个"按钮包装袋"——它只包装一个 `()` 就能调的东西，不会帮你自动拆解和组合。
+```cpp
+(node.*member)();
+(pointer->*member)();
+std::invoke(member, node);
+```
 
-## 不要这样误解
+其大小和编码由 ABI 决定，尤其在多继承、虚继承和虚函数场景中可能不止一个机器字。
 
-1. **"成员函数指针就是函数指针"** — 不是。普通函数指针存的就是代码地址，可以直接 `ptr()` 调用。成员函数指针多了"属于哪个类"的信息，必须有对象才能调。
-2. **"std::function 和 std::thread 行为一样"** — 不一样。`std::thread` 有 INVOKE 协议，会自动识别成员函数指针并绑定第二个参数为 `this`。`std::function` 没有这个能力。
-3. **"成员函数指针存了整个函数"** — 它只存一个偏移量。对于虚函数，它存的是虚表中的偏移；对于非虚函数，它存的是代码段地址。
+## `std::function`
 
-## 触发条件
+`std::function` 的签名决定调用方需要提供什么：
 
-只有满足这些条件，你才会遇到这个问题：
+```cpp
+std::function<void(RaftNode&)> open = member;
+open(node);
+```
 
-1. 你声明了一个成员函数指针类型的变量
-2. 你想把它塞进 `std::function<void()>` 里
-3. 你没有先用 lambda 或 bind 把对象绑上去
+这里没有提前绑定对象。`std::function` 可以调用成员函数指针，因为调用签名保留了对象参数。
 
-缺任何一条，这个编译错误就不会出现。
+如果接口要求 `std::function<void()>`，则必须先把对象放进闭包：
+
+```cpp
+std::function<void()> closed = [&node, member] {
+    std::invoke(member, node);
+};
+```
+
+## `std::thread`
+
+`std::thread` 接受可调用对象及参数，因此可以分别传成员函数指针和对象：
+
+```cpp
+std::thread worker(member, &node);
+```
+
+关键不是“thread 比 function 更聪明”，而是二者接口签名不同：thread 构造函数同时收到了调用目标和参数。
+
+## 生命周期
+
+捕获裸 `this` 或对象引用不会延长对象生命周期。异步任务执行前对象若已析构，会产生悬空访问。真实项目中必须设计 join、取消、所有权或 `weak_ptr` 协议。

@@ -1,5 +1,6 @@
 
 #include <iostream>
+#include <memory>
 using namespace std;
 class ISocket
 {
@@ -50,13 +51,11 @@ public:
 
 int main()
 {
-    ISocket *s1 = new WinSocketAdapter();
-    ISocket *s2 = new LinuxSocketAdapter();
+    auto s1 = std::make_unique<WinSocketAdapter>();
+    auto s2 = std::make_unique<LinuxSocketAdapter>();
 
     s1->listen();
     s2->listen();
 
-    delete s1;
-    delete s2;
     return 0;
 }

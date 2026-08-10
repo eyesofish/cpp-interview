@@ -46,4 +46,5 @@ public:
 int main()
 {
     Person p = PersonBuilder().setName("Alice").setAge(20).setCity("Beijing").build();
+    p.show();
 }

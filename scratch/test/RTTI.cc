@@ -1,5 +1,9 @@
-#include <bits/stdc++.h>
-using namespace std;
+#include <iostream>
+#include <memory>
+#include <typeinfo>
+
+using std::cout;
+using std::endl;
 class Animal
 {
 public:
@@ -15,7 +19,8 @@ class Cat : public Animal
 
 int main()
 {
-    Animal *p = new Dog;
+    auto owner = std::make_unique<Dog>();
+    Animal* p = owner.get();
     cout << typeid(*p).name() << endl;
     auto it = dynamic_cast<Dog *>(p);
     if (it)

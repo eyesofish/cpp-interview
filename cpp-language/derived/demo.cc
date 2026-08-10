@@ -1,5 +1,7 @@
-#include <bits/stdc++.h>
-using namespace std;
+#include <iostream>
+
+using std::cout;
+using std::endl;
 
 class Base
 {
@@ -10,7 +12,7 @@ protected:
     int b = 2;
 
 private:
-    int c = 3;
+    [[maybe_unused]] int c = 3;
 };
 
 class D1 : public Base
@@ -49,9 +51,9 @@ int main()
     D1 d1;
     d1.test();
 
-    auto d2 = new D2;
-    d2->test();
-    auto d3 = new D3;
-    d3->test();
+    D2 d2;
+    d2.test();
+    D3 d3;
+    d3.test();
     return 0;
 }

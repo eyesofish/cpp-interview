@@ -1,5 +1,6 @@
 #include <cstdlib>
 #include <iostream>
+#include <memory>
 #include <new>
 
 class Foo {
@@ -16,9 +17,14 @@ public:
 };
 
 int main() {
-    void* ptr = std::malloc(sizeof(Foo));
-    Foo* obj = new (ptr) Foo(42);
+    std::unique_ptr<void, decltype(&std::free)> storage(
+        std::malloc(sizeof(Foo)),
+        &std::free);
+    if (!storage) {
+        throw std::bad_alloc();
+    }
+
+    Foo* obj = new (storage.get()) Foo(42);
 
     obj->~Foo();
-    std::free(ptr);
 }

@@ -1,0 +1,44 @@
+# Algorithms
+algorithms/leetcode/207.cc
+algorithms/leetcode/207_test.cc
+algorithms/leetcode/994.cc
+algorithms/leetcode/994_test.cc
+
+# Concept demos
+concept-demos/concept-demo-cpp-condition-variable/src/bad.cpp
+concept-demos/concept-demo-cpp-condition-variable/src/good.cpp
+concept-demos/concept-demo-cpp-int-overflow-trap/main.cpp
+concept-demos/concept-demo-cpp-int-overflow-trap/src/abs_inside.cpp
+concept-demos/concept-demo-cpp-int-overflow-trap/src/abs_int_min.cpp
+concept-demos/concept-demo-cpp-int-overflow-trap/src/twos_complement_explained.cpp
+concept-demos/concept-demo-cpp-member-func-ptr/src/bad.cpp
+concept-demos/concept-demo-cpp-member-func-ptr/src/good.cpp
+concept-demos/concept-demo-cpp-member-func-ptr/src/invoke_demo.cpp
+concept-demos/concept-demo-ring-buffer/cpp/BadRingBufferDemo.cpp
+concept-demos/concept-demo-ring-buffer/cpp/RingBufferDemo.cpp
+concept-demos/concept-demo-timing-wheel/main.cpp
+
+# Concurrency
+concurrency/multi-thread/callback.cc
+concurrency/multi-thread/multi_thread.cc
+concurrency/multi-thread/thread_pool.cc
+concurrency/thread-starter/thread_member_demo.cpp
+
+# C++ language
+cpp-language/const-pointer/demo.cc
+cpp-language/derived/demo.cc
+cpp-language/double-test/test.cc
+cpp-language/iterator-practice/main.cc
+cpp-language/multi-inherit/test3.cc
+cpp-language/scope/demo.cpp
+cpp-language/smart-ptr/demo1.cc
+cpp-language/smart-ptr/placement-new/demo1.cc
+
+# Design patterns
+design-patterns/adapter/adapter.cc
+design-patterns/builder/builder.cc
+design-patterns/factory/factory_model.cc
+
+# Handwriting drills
+interview/shousi/min_missing_non_negative_integer.cc
+interview/shousi/mystack.cc

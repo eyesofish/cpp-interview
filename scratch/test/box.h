@@ -1,6 +1,8 @@
 #ifndef BOX_H
 #define BOX_H
 
+#include <iostream>
+
 template <typename T>
 class Box
 {

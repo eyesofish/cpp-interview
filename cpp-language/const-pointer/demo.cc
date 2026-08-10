@@ -1,11 +1,13 @@
-#include <bits/stdc++.h>
-using namespace std;
+#include <cassert>
+
 int main()
 {
-    int a = 10;
-    int b = 20;
+    int value = 10;
+    int* const pointer = &value;
 
-    int *const p = &a;
-    // p = &b;   // 不可以，p自己不能改
-    *p = 30; // 可以，能改a的值
+    // pointer = &other;  // Error: the pointer itself is const.
+    *pointer = 30;
+
+    assert(value == 30);
+    return 0;
 }

@@ -1,89 +1,115 @@
-# C++ Interview Prep / C++ 面试准备库
+# C++ Interview Prep / 2027 C++ 后端面试训练库
 
-> C++ 后端开发面试准备仓库：八股笔记、手写代码练习、概念深度演示、面经复盘。
-> Private repo — C++ backend interview prep: concept notes, handwriting drills, concept demos, and debriefs.
+> 这不是一份可以原样背诵的“答案大全”，而是一套面向 2027 秋招的训练仓库。
+> 八股负责过筛，真正拉开差距的是算法稳定性、项目深挖、系统设计和工程判断。
 
-## 🎯 定位
+## 从这里开始
 
-本仓库围绕 **C++ 语言底层、并发编程、算法、设计模式** 四大核心面试主题组织，另包含公司面经和系统方向八股笔记。
+1. 按 [`STUDY_PATH.md`](STUDY_PATH.md) 建立并行训练节奏。
+2. 用 [`MATERIALS_MAP.md`](MATERIALS_MAP.md) 判断材料是主线、参考、私有归档还是实验草稿。
+3. 先读 [`interview/notes/2027-core-topics.md`](interview/notes/2027-core-topics.md)，明确必会项与降级项。
+4. 回答任何题目前，按 [`interview/guides/answer-quality.md`](interview/guides/answer-quality.md) 区分标准事实、常见实现和平台细节。
 
-## 🗂 目录结构
+## 训练时间建议
 
-```
+这是仓库的训练资源分配，不是对所有公司面试权重的客观统计。
+
+| 主线 | 建议占比 | 通过标准 |
+|---|---:|---|
+| 算法与手写 | 30% | 能独立写对、解释复杂度、补边界测试 |
+| 项目深挖 | 30% | 能讲设计动机、数据流、瓶颈、故障、指标和取舍 |
+| 系统设计 | 25% | 能从约束和容量推导架构，并覆盖失败处理与可观测性 |
+| C++ / OS / 网络 / 存储基础 | 15% | 核心问题准确，知道标准边界，不背 ABI 传说 |
+
+四条线必须并行。不要等“八股背完”才开始算法、项目和系统设计。
+
+## 2027 必须掌握
+
+- **Modern C++**：对象生命周期、RAII、值类别与移动语义、智能指针、STL、模板基础、异常安全。
+- **并发与内存模型**：线程生命周期、互斥量、条件变量、原子操作、happens-before、线程池、死锁与竞态排查。
+- **Linux 与系统**：进程/线程、虚拟内存、文件系统、I/O 多路复用、性能分析、sanitizer。
+- **网络与服务端**：TCP、HTTP、TLS、长连接、超时、重试、幂等、背压、RPC 与序列化。
+- **存储**：MySQL 索引/事务/锁/执行计划，Redis 数据结构、缓存一致性与热点治理。
+- **算法**：数组、哈希、链表、树、图、堆、二分、滑窗、区间、基础动态规划。
+- **项目与设计**：容量、延迟、吞吐、一致性、可用性、观测、降级、故障恢复和成本。
+
+## 降低优先级
+
+以下内容可以识别，但不应挤占主线训练：
+
+- `register`、`auto_ptr`、`delete this`、main 前执行技巧等历史或危险写法。
+- 精确背诵某个编译器的 vtable 布局、寄存器传参顺序、`vector` 扩容倍数。
+- 孤立的 `sizeof`、宏替换、冷门语法谜题。
+- 只会说模式定义，却讲不出生命周期、所有权、并发和错误处理的设计模式题。
+
+## AI / Agent 方向
+
+只背 RAG、Memory、Function Calling、MCP 等名词不算项目能力。至少要能说明：
+
+- 数据怎样进入检索链路，如何切分、召回、融合、重排和引用来源。
+- 如何做离线评测、线上指标、回归集和失败案例分析。
+- token、模型调用、重排和外部工具分别带来多少成本与延迟。
+- 超时、限流、重试、幂等、循环终止、工具失败和降级怎样处理。
+- prompt injection、越权工具调用、敏感数据和审计日志怎样防护。
+
+完整检查表见 [`interview/guides/ai-agent-engineering.md`](interview/guides/ai-agent-engineering.md)。
+
+## 材料分区
+
+| 等级 | 含义 | 典型路径 |
+|---|---|---|
+| **Canonical** | 推荐主线，要求答案与示例可验证 | `STUDY_PATH.md`、`interview/guides/`、部分 concept demo |
+| **Reference** | 可查阅，但不保证每段都已完成事实审计 | `interview/notes/C++.md`、`cpp_8_parts.md`、ACM 旧题 |
+| **Archive / Private** | 原始面经，只记录当时问答，不等于标准答案 | `interview/面经/` |
+| **Scratch** | 临时实验，不作为面试结论来源 | `scratch/`、本地 `inbox/` |
+
+看到冲突时，以 C++ 标准、权威文档、可复现实验和 Canonical 材料为准，不以“某篇笔记写过”为准。
+
+## 目录
+
+```text
 cpp-interview/
-├── algorithms/              # 算法题解
-│   ├── leetcode/            #   LeetCode 题解 (207, 994)
-│   ├── acm/                 #   ACM 算法竞赛练习
-│   ├── learning-dijkstra/   #   Dijkstra 深入学习笔记
-│   └── quick-select/        #   快速选择算法教程
-├── concept-demos/           # 概念深度演示 (每个单元含 01-05 渐进教程 + src/)
-│   ├── concept-demo-ring-buffer/          #   环形缓冲区 (含 C++/Java 双版本)
-│   ├── concept-demo-cpp-condition-variable/  # 条件变量
-│   ├── concept-demo-cpp-member-func-ptr/     # 成员函数指针
-│   ├── concept-demo-cpp-int-overflow-trap/   # 整数溢出陷阱
-│   └── concept-demo-timing-wheel/         #   时间轮
-├── concurrency/             # 并发专题
-│   ├── circular-array/third-party-examples/  # 三方队列实现参考 (Boost, Folly, SPSCQueue)
-│   ├── multi-thread/        #   多线程基础
-│   └── thread-starter/      #   std::thread 入门教程
-├── cpp-language/            # C++ 语言特性实验
-│   ├── before-main/ const-pointer/ derived/ double-test/ exception-demo/
-│   ├── fp/ function-demo/ iterator-practice/ multi-inherit/ pointer/
-│   ├── learning-dangling-stringview/  # dangling 引用/string_view 深度学习
-│   ├── scope/ smart-ptr/              # 作用域 / 智能指针 (含 placement-new)
-│   └── (其他)
-├── design-patterns/         # 设计模式 (C++ 版)
-│   ├── adapter/ builder/ factory/
-├── interview/               # 面试笔记 & 面经
-│   ├── notes/               #   八股笔记: C++.md (完整版), cpp_8_parts.md (精简版), DB, 文件系统
-│   ├── shousi/              #   手写代码练习
-│   └── 面经/                #   公司面试复盘 (米哈游/阿里/字节/腾讯/美团/微软/HPE)
-├── scratch/                 # 临时实验代码
-└── inbox/                   # 本地草稿 (gitignored)
+├── algorithms/          # 算法教程、LeetCode 与竞赛快照
+├── concept-demos/       # 可运行的概念实验，含正确/错误对照
+├── concurrency/         # 线程、线程池、环形队列和并发设计
+├── cpp-language/        # C++ 语言特性与生命周期实验
+├── design-patterns/     # 设计模式最小示例
+├── interview/
+│   ├── guides/          # 回答标准、项目深挖、系统设计、AI 工程
+│   ├── notes/           # 主题笔记；包含主线与历史参考
+│   ├── shousi/          # 手写代码练习
+│   └── 面经/             # 私有复盘归档，不作为标准答案
+└── scratch/             # 临时实验
 ```
 
-## 📇 索引
+`inbox/` 是 gitignored 的本地草稿区，不属于仓库材料。
 
-<!-- INDEX_START -->
-| 主题 | 路径 | 说明 |
-|------|------|------|
-| C++ 八股 (完整) | `interview/notes/C++.md` | 231KB 完整八股笔记 |
-| C++ 八股 (精简) | `interview/notes/cpp_8_parts.md` | 八大模块精简版 |
-| C++ 底层速补 | `interview/notes/05_C++底层高频速补.md` | C++ 底层高频考点 |
-| C++ 底层自测 | `interview/notes/10_C++底层高频自测题.md` | C++ 底层自测题 |
-| 数据库八股 | `interview/notes/database_8_parts.md` | 数据库面试笔记 |
-| 文件系统八股 | `interview/notes/filesystem_analysis.md` | 文件系统分析笔记 |
-| 环形缓冲区 | `concept-demos/concept-demo-ring-buffer/` | concept-demo 教程 |
-| 条件变量 | `concept-demos/concept-demo-cpp-condition-variable/` | concept-demo 教程 |
-| 成员函数指针 | `concept-demos/concept-demo-cpp-member-func-ptr/` | concept-demo 教程 |
-| 整数溢出陷阱 | `concept-demos/concept-demo-cpp-int-overflow-trap/` | concept-demo 教程 |
-| 时间轮 | `concept-demos/concept-demo-timing-wheel/` | concept-demo 教程 |
-| Dangling 引用 | `cpp-language/learning-dangling-stringview/` | string_view/dangling 深度学习 |
-| Dijkstra 算法 | `algorithms/learning-dijkstra/` | 算法深入学习笔记 |
-| QuickSelect | `algorithms/quick-select/` | 快速选择算法教程 |
-| 并发队列参考 | `concurrency/circular-array/third-party-examples/` | Boost/Folly/SPSCQueue 源码参考 |
-| 面经 | `interview/面经/` | 17 篇公司面试复盘 |
-<!-- INDEX_END -->
+## 核心入口
 
-## ➕ 如何新增
+| 目标 | 入口 |
+|---|---|
+| 2027 总路线 | [`STUDY_PATH.md`](STUDY_PATH.md) |
+| 资料可信度地图 | [`MATERIALS_MAP.md`](MATERIALS_MAP.md) |
+| C++ 必会/降级清单 | [`interview/notes/2027-core-topics.md`](interview/notes/2027-core-topics.md) |
+| 并发与内存模型 | [`interview/notes/concurrency-memory-model.md`](interview/notes/concurrency-memory-model.md) |
+| Linux / 网络 / RPC | [`interview/notes/linux-network-rpc.md`](interview/notes/linux-network-rpc.md) |
+| MySQL / Redis | [`interview/notes/storage-cache-core.md`](interview/notes/storage-cache-core.md) |
+| 项目深挖 | [`interview/guides/project-deep-dive.md`](interview/guides/project-deep-dive.md) |
+| 系统设计 | [`interview/guides/system-design.md`](interview/guides/system-design.md) |
+| AI / Agent 工程 | [`interview/guides/ai-agent-engineering.md`](interview/guides/ai-agent-engineering.md) |
+| C++ 快速复习 | [`interview/notes/05_C++底层高频速补.md`](interview/notes/05_C++底层高频速补.md) |
+| C++ 自测 | [`interview/notes/10_C++底层高频自测题.md`](interview/notes/10_C++底层高频自测题.md) |
+| 并发进阶 | [`concurrency/README.md`](concurrency/README.md) |
+| 算法训练 | [`algorithms/README.md`](algorithms/README.md) |
 
-### 添加 concept-demo 单元
-1. 在 `concept-demos/` 下创建 `concept-demo-<topic>/` 目录
-2. 按 01-05 编号创建 .md 教程文件 + `src/` 放代码
-3. 添加到上方的 INDEX 表格（`<!-- INDEX_START/END -->` 之间）
+## 验证
 
-### 添加面经
-1. 在 `interview/面经/` 下创建 `<公司名>_<岗位>.md`
-2. 文件名可用中文
+```bash
+./scripts/verify.sh
+```
 
-### 添加算法
-1. LeetCode: `algorithms/leetcode/<题号>.cc`
-2. 竞赛题: `algorithms/acm/<题目>.cc`
+校验脚本只覆盖列入可信清单的一方示例。第三方快照、故意失败的示例、历史竞赛代码和 scratch 不会伪装成“全仓可编译”。
 
-## ⚠️ 注意
+## 隐私
 
-- **不提交构建产物**: .exe / .o / .class 已被 .gitignore 排除
-- **概念演示单元规范**: 每个 concept-demo 目录必须包含 01-05 .md + README.md + src/
-- **目录命名**: kebab-case（如 `smart-ptr`），文件可用中文名
-- **第三方代码**: `concurrency/circular-array/third-party-examples/` 中的代码仅供参考阅读，不要修改
-- **隐私**: 本仓库为私有仓库，面经含个人面试记录，不要公开
+本仓库为私有仓库。`interview/面经/` 可能包含个人面试信息，不应复制到公开仓库、外部服务或公开回答中。

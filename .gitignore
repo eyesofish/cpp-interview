@@ -9,6 +9,16 @@ inbox/
 *.out
 *.dat
 **/out/
+__pycache__/
+*.pyc
+
+# Extensionless binaries produced by documented demo commands
+concept-demos/**/main
+concept-demos/**/main-ubsan
+concept-demos/**/bad
+concept-demos/**/good
+concept-demos/**/invoke-demo
+concept-demos/**/timing-wheel
 
 # IDE & OS junk
 .idea/
