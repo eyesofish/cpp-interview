@@ -3,6 +3,9 @@ algorithms/leetcode/207.cc
 algorithms/leetcode/207_test.cc
 algorithms/leetcode/994.cc
 algorithms/leetcode/994_test.cc
+algorithms/leetcode/37.cc
+algorithms/leetcode/37_test.cc
+algorithms/leetcode/37-interview.cc
 
 # Concept demos
 concept-demos/concept-demo-cpp-condition-variable/src/bad.cpp

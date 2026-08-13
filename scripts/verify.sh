@@ -93,5 +93,11 @@ echo "Running algorithm regression tests"
   -o "$TMP_DIR/rotting-oranges"
 "$TMP_DIR/rotting-oranges"
 
+"$CXX" "${COMMON_FLAGS[@]}" \
+  "$ROOT/algorithms/leetcode/37.cc" \
+  "$ROOT/algorithms/leetcode/37_test.cc" \
+  -o "$TMP_DIR/sudoku-solver"
+"$TMP_DIR/sudoku-solver"
+
 "$PYTHON" "$ROOT/scripts/check-markdown-links.py" "$ROOT"
 echo "Repository verification passed"
