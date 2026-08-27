@@ -134,7 +134,7 @@ int main()
     NaiveScheduler naive;
     TimingWheel wheel(4);
 
-    for (const auto [id, delay] :
+    for (const auto& [id, delay] :
          std::vector<std::pair<int, std::uint64_t>>{{1, 1}, {4, 4}, {5, 5}})
     {
         naive.add(id, delay);
