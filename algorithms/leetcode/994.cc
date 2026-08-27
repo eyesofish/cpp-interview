@@ -46,7 +46,7 @@ int orangesRotting(std::vector<std::vector<int>>& grid)
             const auto [row, column] = rotten.front();
             rotten.pop();
 
-            for (const auto [rowOffset, columnOffset] : directions)
+            for (const auto& [rowOffset, columnOffset] : directions)
             {
                 const int nextRow = row + rowOffset;
                 const int nextColumn = column + columnOffset;
