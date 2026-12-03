@@ -99,5 +99,11 @@ echo "Running algorithm regression tests"
   -o "$TMP_DIR/sudoku-solver"
 "$TMP_DIR/sudoku-solver"
 
+# 146-ttl_test.cc 用 #include 引入 146-ttl.cc，只编译测试文件。
+"$CXX" "${COMMON_FLAGS[@]}" \
+  "$ROOT/algorithms/leetcode/146-ttl_test.cc" \
+  -o "$TMP_DIR/lru-ttl"
+"$TMP_DIR/lru-ttl"
+
 "$PYTHON" "$ROOT/scripts/check-markdown-links.py" "$ROOT"
 echo "Repository verification passed"
